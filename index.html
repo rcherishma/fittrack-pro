@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitTrack Pro | Authentication</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="auth-body">
+  <header class="auth-navbar">
+    <a class="auth-logo" href="/">
+      <span class="auth-logo-mark">F</span>
+      <span>FitTrack Pro</span>
+    </a>
+    <div class="auth-nav-actions" aria-label="Authentication actions">
+      <button class="auth-nav-button active" type="button" data-auth-target="signup">Create Account</button>
+      <button class="auth-nav-button" type="button" data-auth-target="signin">Sign In</button>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-hero" aria-label="FitTrack Pro authentication">
+      <div class="blur-shape shape-one"></div>
+      <div class="blur-shape shape-two"></div>
+      <div class="blur-shape shape-three"></div>
+
+      <div class="auth-copy">
+        <p class="eyebrow">Fitness intelligence for consistent progress</p>
+        <h1>Track your training with clarity.</h1>
+        <p>Log workouts, set measurable goals, and build a stronger routine with a focused fitness dashboard.</p>
+      </div>
+
+      <section class="auth-card" id="auth">
+        {{FLASH}}
+        <div class="auth-card-header">
+          <p class="eyebrow">Welcome to FitTrack Pro</p>
+          <h2 id="auth-title">Create Account</h2>
+          <p id="auth-subtitle">Start tracking workouts, goals, and progress in one professional workspace.</p>
+        </div>
+
+        <div class="auth-form-stage">
+          <form class="auth-form auth-view active" method="post" action="/signup" data-auth-view="signup">
+            <label>Full Name
+              <input name="name" type="text" placeholder="Enter your full name" maxlength="80" autocomplete="name" required>
+            </label>
+            <label>Email
+              <input name="email" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+            </label>
+            <label>Password
+              <input name="password" type="password" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required>
+            </label>
+            <label>Confirm Password
+              <input name="confirm_password" type="password" placeholder="Re-enter your password" minlength="6" autocomplete="new-password" required>
+            </label>
+            <button class="auth-submit" type="submit">Create Account</button>
+            <p class="auth-helper">Already have an account? <button type="button" data-auth-target="signin">Sign In</button></p>
+          </form>
+
+          <form class="auth-form auth-view" method="post" action="/login" data-auth-view="signin">
+            <label>Email
+              <input name="email" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+            </label>
+            <label>Password
+              <input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            </label>
+            <button class="auth-submit" type="submit">Sign In</button>
+            <p class="auth-helper"><a href="/forgot-password">Forgot password?</a></p>
+            <p class="auth-helper">Don&apos;t have an account? <button type="button" data-auth-target="signup">Create Account</button></p>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
